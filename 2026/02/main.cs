@@ -63,6 +63,27 @@ int travel(int startPosition, char[] path)
     return distance;
 }
 
+// Travel greedily: at each step, use the best waypoint current Waypoint.
+int travelMaxGreedy(char[] program, char startWaypoint)
+{
+    List<char> remaining = program.ToList();
+    int distance = 0;
+    char currentWaypoint = startWaypoint;
+
+    while (remaining.Count > 0)
+    {
+        char best = remaining.MaxBy(wp => findTravelDistance(currentWaypoint, wp, program));
+
+        distance += findTravelDistance(currentWaypoint, best, program);
+
+        remaining.Remove(best);
+
+        currentWaypoint = best;
+    }
+
+    return distance;
+}
+
 void solvePart1(String inputFile)
 {
     Console.WriteLine($"Solving Part 1 for input file: {inputFile}");
@@ -80,10 +101,30 @@ void solvePart1(String inputFile)
 
 }
 
+void solvePart2(String inputFile)
+{
+    Console.WriteLine($"Solving Part 2 for input file: {inputFile}");
+    char[] program = readInput(inputFile);
+
+    program.ToList().ForEach(i => Console.Write(i.ToString()));
+
+    Console.WriteLine();
+
+    int distance = travelMaxGreedy(program, 'r');
+
+    Console.WriteLine($"Max distance: {distance}");
+    Console.WriteLine("");
+
+
+}
+
 
 
 solvePart1("2026/02/input1.txt");
 solvePart1("2026/02/input2.txt");
+
+solvePart2("2026/02/input1.txt");
+solvePart2("2026/02/input2.txt");
 
 
 
